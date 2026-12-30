@@ -87,13 +87,16 @@ jobs:
       - name: Grep for high-signal secret patterns
         run: |
           set -e
+          if git ls-files --error-unmatch .env >/dev/null 2>&1; then
+            echo "::error::.env is committed. It holds credentials and this repository is public."
+            exit 1
+          fi
           # Fail if anything that looks like a committed session cookie or token appears.
           if grep -rEn \
               -e 'SPORT5_COOKIE[[:space:]]*=[[:space:]]*["'"'"']?[A-Za-z0-9].{20,}' \
               -e 'gh[pousr]_[A-Za-z0-9]{20,}' \
               -e 'AKIA[0-9A-Z]{16}' \
               --include='*.ts' --include='*.js' --include='*.json' --include='*.md' \
-              --exclude='.env' \
               --exclude-dir=node_modules --exclude-dir=dist . ; then
             echo "::error::Potential secret found in source. Remove it before merging."
             exit 1

@@ -28,7 +28,7 @@ exported as the `SPORT5_COOKIE` environment variable.
 1. **Explain how to get the cookie:** open https://fantasywc.sport5.co.il while logged in →
    DevTools → Network tab → click any `dreamteam.sport5.co.il/api/...` request → Headers →
    copy the full `Cookie` request-header value.
-2. **Save it in repo-root `.env`** (tracked and committed in this repo):
+2. **Save it in repo-root `.env`** (gitignored; copy `.env.example`):
    ```
    SPORT5_COOKIE=<the cookie string>
    ```
@@ -43,5 +43,5 @@ exported as the `SPORT5_COOKIE` environment variable.
    `sport5_get_my_team` to confirm the cookie works. If the cookie is missing/expired, the tool
    returns a clear message — relay it and the fix.
 
-The cookie expires periodically; if private tools start failing, re-copy it into `.env`
-and commit the update. Do not paste the cookie into source files, manifests, or docs.
+The cookie expires periodically; if private tools start failing, re-copy it into `.env`.
+Never commit `.env`. Do not paste the cookie into source files, manifests, or docs.
