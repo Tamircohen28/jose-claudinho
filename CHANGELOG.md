@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Security
+- **`.env` is no longer committed.** It held a Sport5 session cookie and an API-Football key
+  in a public repository. The file is gitignored, `.env.example` replaces it, and CI fails
+  if `.env` is committed again. Both credentials stay readable in Git history, so they must
+  be revoked.
+
 ## [1.5.0] - 2026-08-03
 
 ### Added

@@ -6,6 +6,10 @@ node_modules/
 npm-debug.log*
 .DS_Store
 
+# Credentials (copy .env.example to .env)
+.env
+.env.local
+
 # Local snapshot data (also defaults to ~/.fantasy-wc-mcp outside the repo)
 data/
 *.local

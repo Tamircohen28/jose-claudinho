@@ -13,6 +13,6 @@
 
 ## Constraints
 - [ ] No write/transfer calls to the Sport5 API (read-and-recommend only)
-- [ ] No cookies or tokens outside repo-root `.env` (`.env` is the committed credential store)
+- [ ] No cookies or tokens committed (`.env` is gitignored)
 
 Closes #
